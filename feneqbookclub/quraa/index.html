@@ -156,13 +156,13 @@
 
   <section class="members" id="membersBox">
     <h2 class="mtitle" id="membersSum">الأعضاء</h2>
-    <p class="host">تعديل الأعضاء والمجموعات للمضيفة فقط</p>
+    <p class="host">تعديل الأعضاء والمجموعات للمضيف فقط</p>
     <div class="chips" id="chips"></div>
     <form class="add" id="addForm" autocomplete="off">
       <input id="newName" dir="auto" placeholder="اسم عضو جديد" aria-label="اسم عضو جديد" maxlength="40">
       <button type="submit">إضافة</button>
     </form>
-    <p class="note">أي تعديل يغيّر المجموعات والرابط، فانسخي الرابط الجديد وشاركيه.</p>
+    <p class="note">أي تعديل يغيّر المجموعات والرابط، فانسخ الرابط الجديد وشاركه.</p>
     <button type="button" class="reset" id="reset">رجوع للأعضاء الأصليين</button>
   </section>
 
@@ -178,7 +178,7 @@
   <section class="groups" id="groups" aria-live="polite"></section>
 
   <section class="share">
-    <p>شاركوا هذا التوزيع، وكل من يفتح الرابط يرى المجموعات نفسها:</p>
+    <p>شارك هذا التوزيع، وكل من يفتح الرابط يرى المجموعات نفسها:</p>
     <p class="linktext" id="linkText"></p>
     <button type="button" class="copy-btn" id="copy">نسخ الرابط</button>
     <p class="copied" id="copied" aria-live="polite"></p>
@@ -306,7 +306,7 @@
         '<div class="ghead"><h2>المجموعة ' + ar(i + 1) + '</h2><span>' + range(parts[i]) + '</span></div>' +
         '<div class="people">' + p.map(function (n) { return '<b dir="auto">' + esc(n) + '</b>'; }).join('') + '</div>' +
         '<ol>' + parts[i].map(function (n) { return '<li value="' + n + '">' + BABS[n - 1] + '</li>'; }).join('') + '</ol></article>';
-    }).join('') : '<p class="note">أضيفوا أسماء الأعضاء لتظهر المجموعات.</p>';
+    }).join('') : '<p class="note">أضف أسماء الأعضاء لتظهر المجموعات.</p>';
     $('drawNo').textContent = (st.draw ? 'التوزيع رقم ' + ar(st.draw) : 'التوزيع الأصلي') + ' · ' + ar(st.names.length) + ' أعضاء';
     Array.prototype.forEach.call(document.querySelectorAll('#sizes button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.size === st.size); });
     $('chips').innerHTML = st.names.map(function (n, i) {
@@ -322,7 +322,7 @@
     var t = tag();
     if (location.hash.slice(1) !== t) location.hash = t || 'original';
     render(true);
-    $('copied').textContent = 'تغيّر الرابط. انسخوه وشاركوه في المجموعة.';
+    $('copied').textContent = 'تغيّر الرابط. انسخه وشاركه في المجموعة.';
   }
   function newDraw() { var n = st.draw; while (n === st.draw) n = 1 + Math.floor(Math.random() * 999); return n; }
 
@@ -349,11 +349,11 @@
   $('reset').addEventListener('click', function () { commit({ names: MEMBERS.slice(), size: 2, draw: 0 }); });
 
   $('copy').addEventListener('click', function () {
-    var done = function () { $('copied').textContent = 'تم نسخ الرابط. الصقوه في المجموعة.'; };
+    var done = function () { $('copied').textContent = 'تم نسخ الرابط. الصقه في المجموعة.'; };
     var fail = function () {
       var s = window.getSelection(), rg = document.createRange();
       rg.selectNodeContents($('linkText')); s.removeAllRanges(); s.addRange(rg);
-      $('copied').textContent = 'حدّدنا الرابط، انسخوه من القائمة.';
+      $('copied').textContent = 'حدّدنا الرابط، انسخه من القائمة.';
     };
     try { navigator.clipboard.writeText(link()).then(done, fail); } catch (e) { fail(); }
   });
