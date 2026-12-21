@@ -97,8 +97,8 @@ next session knows where things stand.
 
 - 2026-12-21: `/feneqbookclub/quraa` added for the Dar Alfeneq book club
   (طوق الحمامة): 8 members in pairs by default, groups of 2 or 3, redraw
-  and member edits carried in the hash. Dar Alfeneq colours and Gulzar, at
-  Reem's request. Same page as the artifact
+  and member edits carried in the hash. Dar Alfeneq colours, logo and
+  Readex Pro (Gulzar title), at Reem's request. Same page as the artifact
   https://claude.ai/artifact/YEUUZFArd5xSUcMt4mdFms
 
 - 2026-11-15: phone fixes, live on `main` (9210c3d):

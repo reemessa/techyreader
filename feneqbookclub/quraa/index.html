@@ -4,10 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>طوق الحمامة: مين بيقرأ شو؟ — The Techy Reader</title>
-<meta name="description" content="توزيع أبواب طوق الحمامة على مجموعات نادي قراءة دار الفينيق">
+<meta name="description" content="نادي الفينيق، نقاشية شهر يناير: توزيع أبواب طوق الحمامة على المجموعات">
 <style>
   /* Served from /fonts on this site rather than Google, so visitors'
      addresses aren't sent to a third party. Licences in /fonts. */
+  @font-face {
+    font-family: 'Readex Pro';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url(/fonts/readex-pro-arabic.woff2) format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  }
+  @font-face {
+    font-family: 'Readex Pro';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url(/fonts/readex-pro-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
   @font-face {
     font-family: 'Gulzar';
     font-style: normal;
@@ -34,28 +50,34 @@
     --burnt: #B8651F;
     --muted: #6B5F52;
     --line: #E6D6B8;
-    --font: 'Gulzar';
+    --font: 'Readex Pro';
+    --title: 'Gulzar';
     --plain: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
     color-scheme: light;
   }
   *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font), system-ui, sans-serif; font-size: 18px; line-height: 2.1; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font), system-ui, sans-serif; font-size: 16px; line-height: 1.7; }
 
   .band { background: var(--mustard); padding: calc(30px + env(safe-area-inset-top, 0px)) 18px 24px; text-align: center; border-bottom: 6px solid var(--ink); }
-  .band h1 { font-family: var(--font), sans-serif; font-weight: 400; font-size: clamp(34px, 10vw, 56px); line-height: 1.7; margin: 0; }
-  .band p { margin: 0; font-size: 18px; line-height: 1.9; }
+  .band h1 { font-family: var(--title), sans-serif; font-weight: 400; font-size: clamp(36px, 11vw, 58px); line-height: 1.6; margin: 0; }
+  .band p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.7; }
+  .club { max-width: 600px; margin: 0 auto 18px; display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1.5px solid #1b171433; }
+  .club img { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 2px solid var(--ink); }
+  .club p { margin: 0; text-align: start; }
+  .club .club-name { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .club .club-book { font-size: 14px; font-weight: 400; line-height: 1.5; }
   .hero { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 18px; text-align: start; }
   .titles { flex: 1; }
   .book { flex: none; width: clamp(104px, 30vw, 150px); margin: 0; text-align: center; }
-  .book img { display: block; width: 100%; height: auto; border-radius: 16px; border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--cream), 0 10px 22px #0004; transform: rotate(-4deg); animation: float 4s ease-in-out infinite alternate; }
+  .book img { display: block; width: 100%; height: auto; border-radius: 16px; border: 4px solid var(--ink); box-shadow: 0 10px 22px #0004; transform: rotate(-4deg); animation: float 4s ease-in-out infinite alternate; }
   @keyframes float { to { transform: rotate(3deg) translateY(-4px); } }
-  .book figcaption { margin-top: 12px; font-size: 17px; line-height: 1.6; }
-  .book small { font-size: 13px; }
+  .book figcaption { margin-top: 12px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .book small { font-size: 12px; font-weight: 400; }
 
   .wrap { max-width: 600px; margin: 0 auto; padding: 20px 16px 64px; }
 
-  button, input { font-family: inherit; font-size: 17px; }
-  button { font-weight: 400; line-height: 1.9; min-height: 52px; border-radius: 14px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; padding: 0 16px; transition: transform .15s; }
+  button, input { font-family: inherit; font-size: 15px; }
+  button { font-weight: 500; line-height: 1.4; min-height: 46px; border-radius: 12px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; padding: 0 16px; transition: transform .15s; }
   button:active { transform: scale(.96); }
   button[aria-pressed="true"] { background: var(--ink); color: var(--mustard); }
   button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--burnt); outline-offset: 3px; }
@@ -71,11 +93,11 @@
   .group.pop { animation: pop .45s cubic-bezier(.2, 1.5, .4, 1) both; }
   @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
   .ghead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .ghead h2 { margin: 0; font-size: 24px; font-weight: 400; line-height: 1.9; }
-  .ghead span { color: var(--burnt); font-size: 18px; }
+  .ghead h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.6; }
+  .ghead span { color: var(--burnt); font-size: 14px; font-weight: 600; }
   .people { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-  .people b { background: var(--ink); color: var(--mustard); border-radius: 999px; padding: 2px 18px 6px; font-size: 20px; font-weight: 400; line-height: 2; }
-  .group ol { margin: 0; padding-inline-start: 28px; font-size: 17px; line-height: 2.2; color: var(--muted); }
+  .people b { background: var(--ink); color: var(--mustard); border-radius: 999px; padding: 4px 14px; font-size: 16px; font-weight: 500; line-height: 1.5; }
+  .group ol { margin: 0; padding-inline-start: 24px; font-size: 14px; line-height: 1.9; color: var(--muted); }
   .group li { margin: 1px 0; }
 
   .share { margin-top: 20px; background: var(--ink); color: var(--cream); border-radius: 18px; padding: 14px 16px; }
@@ -84,17 +106,20 @@
   .copy-btn { width: 100%; background: var(--mustard); border-color: var(--mustard); }
   .copied { margin: 8px 0 0 !important; color: var(--mustard); min-height: 1em; }
 
-  details.members { margin-top: 20px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 4px 16px; }
-  details.members summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; color: var(--burnt); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
-  .chip { display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--ink); border-radius: 999px; padding-inline-start: 14px; background: #fff; line-height: 2; }
-  .chip button { font-family: var(--plain); border: 0; background: transparent; min-height: 40px; min-width: 40px; padding: 0; font-size: 20px; line-height: 1; border-radius: 999px; }
-  .add { display: flex; gap: 8px; margin-bottom: 10px; }
-  .add input { font-family: var(--plain); flex: 1; min-height: 48px; border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px; background: #fff; color: var(--ink); font-size: 16px; }
-  .reset { font-family: var(--plain); border: 0; background: transparent; color: var(--muted); text-decoration: underline; min-height: 40px; font-size: 15px; padding: 0; margin-bottom: 8px; }
-  .note { font-size: 14px; color: var(--muted); margin: 0 0 10px; font-family: var(--plain); line-height: 1.7; }
+  .host { margin: 0 0 6px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .members { margin-bottom: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 10px; }
+  .mtitle { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: 999px; padding-inline-start: 12px; background: var(--cream); font-size: 14px; font-weight: 500; line-height: 1.5; }
+  .chip button { font-family: var(--plain); border: 0; background: transparent; color: var(--muted); min-height: 34px; min-width: 34px; padding: 0; font-size: 15px; line-height: 1; border-radius: 999px; }
+  .chip button:hover { color: var(--burnt); }
+  .add { display: flex; gap: 8px; margin-bottom: 8px; }
+  .add button { min-height: 44px; background: var(--ink); color: var(--mustard); border-color: var(--ink); padding: 0 18px; }
+  .add input { font-family: inherit; flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; background: #fff; color: var(--ink); font-size: 16px; }
+  .reset { border: 0; background: transparent; color: var(--muted); text-decoration: underline; min-height: 36px; font-size: 13px; padding: 0; margin-bottom: 4px; }
+  .note { font-size: 13px; color: var(--muted); margin: 0 0 4px; line-height: 1.7; }
 
-  footer { margin-top: 40px; font-size: 18px; color: var(--muted); line-height: 1.9; text-align: center; }
+  footer { margin-top: 40px; font-size: 15px; color: var(--muted); line-height: 1.9; text-align: center; }
   footer a { color: var(--ink); }
   footer .privacy { margin: 14px auto 0; max-width: 380px; font-size: 11px; line-height: 1.8; }
 
@@ -109,6 +134,13 @@
 </head>
 <body>
 <header class="band">
+  <div class="club">
+    <img src="/feneqbookclub/quraa/logo.png" width="240" height="240" alt="شعار دار الفينيق">
+    <div>
+      <p class="club-name">نادي الفينيق · نقاشية شهر يناير</p>
+      <p class="club-book">الكتاب: طوق الحمامة</p>
+    </div>
+  </div>
   <div class="hero">
     <figure class="book">
       <img src="/feneqbookclub/quraa/cover.jpg" width="360" height="520" alt="غلاف كتاب طوق الحمامة">
@@ -116,11 +148,23 @@
     </figure>
     <div class="titles">
       <h1>مَن يقرأ ماذا؟</h1>
-      <p>طوق الحمامة لابن حزم الأندلسي<br>نادي قراءة دار الفينيق</p>
+      <p>طوق الحمامة لابن حزم الأندلسي</p>
     </div>
   </div>
 </header>
 <main class="wrap">
+
+  <section class="members" id="membersBox">
+    <h2 class="mtitle" id="membersSum">الأعضاء</h2>
+    <p class="host">تعديل الأعضاء والمجموعات للمضيفة فقط</p>
+    <div class="chips" id="chips"></div>
+    <form class="add" id="addForm" autocomplete="off">
+      <input id="newName" dir="auto" placeholder="اسم عضو جديد" aria-label="اسم عضو جديد" maxlength="40">
+      <button type="submit">إضافة</button>
+    </form>
+    <p class="note">أي تعديل يغيّر المجموعات والرابط، فانسخي الرابط الجديد وشاركيه.</p>
+    <button type="button" class="reset" id="reset">رجوع للأعضاء الأصليين</button>
+  </section>
 
   <div class="controls">
     <div class="sizes" id="sizes" role="group" aria-label="حجم المجموعة">
@@ -140,16 +184,6 @@
     <p class="copied" id="copied" aria-live="polite"></p>
   </section>
 
-  <details class="members" id="membersBox">
-    <summary id="membersSum">الأعضاء</summary>
-    <div class="chips" id="chips"></div>
-    <form class="add" id="addForm" autocomplete="off">
-      <input id="newName" dir="auto" placeholder="اسم عضو جديد" aria-label="اسم عضو جديد" maxlength="40">
-      <button type="submit">إضافة</button>
-    </form>
-    <p class="note">أي تعديل يغيّر المجموعات والرابط. انسخوا الرابط الجديد وشاركوه.</p>
-    <button type="button" class="reset" id="reset">رجوع للأعضاء الأصليين</button>
-  </details>
 
   <footer>
     قراءة ممتعة<br>
@@ -278,7 +312,7 @@
     $('chips').innerHTML = st.names.map(function (n, i) {
       return '<span class="chip"><span dir="auto">' + esc(n) + '</span><button type="button" data-i="' + i + '" aria-label="إزالة ' + esc(n) + '">×</button></span>';
     }).join('');
-    $('membersSum').textContent = 'الأعضاء (' + ar(st.names.length) + ') · إضافة أو إزالة';
+    $('membersSum').textContent = 'الأعضاء (' + ar(st.names.length) + ')';
     $('reset').hidden = isDefault();
     $('linkText').textContent = link();
   }

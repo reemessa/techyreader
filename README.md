@@ -12,7 +12,7 @@ Live at [thetechyreader.com](https://thetechyreader.com), deployed from
 
 ```
 /<tool-name>/index.html   the tool's page — one self-contained file
-/fonts/                   Aref Ruqaa, Cairo and Gulzar, served from this site (OFL)
+/fonts/                   Aref Ruqaa, Cairo, Gulzar and Readex Pro, served from this site (OFL)
 /publishers-sw.js         offline copy of /publishers (see below)
 /publishers/map.webp      the fair floor plan the /publishers map shows
 /api/*.js                 Vercel serverless functions
@@ -202,11 +202,13 @@ visit after the deploy. To force everyone onto a fresh copy, bump
 
 ### `/feneqbookclub/quraa`
 
-Who reads what in the Dar Alfeneq book club's طوق الحمامة. The page opens
-on the groups: each card shows its members and its share of the 30 أبواب
-(titles as al-Maktaba al-Shamela lists them, split evenly in order). The
-header shows a photo of Reem's copy of the book (`cover.jpg` beside the
-page).
+Who reads what in the Dar Alfeneq book club's طوق الحمامة. The header
+shows the club's logo (`logo.png`, Dar Alfeneq's phoenix) with «نادي
+الفينيق · نقاشية شهر يناير», and a photo of Reem's copy of the book
+(`cover.jpg`). Then the member list (add / remove, marked as the host's
+to edit), and the groups: each card shows its members and its share of
+the 30 أبواب (titles as al-Maktaba al-Shamela lists them, split evenly in
+order).
 
 Default: 8 members in pairs, the line-up drawn on 21 Dec 2026.
 «مجموعات من ٢» / «مجموعات من ٣» choose the group size (uneven counts give
@@ -218,9 +220,9 @@ in 2s / 3s; `#m<size>-<N>-<name>-<name>…` = another member list, each name
 written with only letters, digits and hyphens (`enc` / `dec` in the page).
 
 Its look follows Dar Alfeneq, the publisher that runs the club, at
-Reem's request: mustard, black, cream and burnt orange, with Gulzar, a
-Nastaliq font (self-hosted in /fonts), in place of the site's green and
-gold, Aref Ruqaa and Cairo.
+Reem's request: mustard, black, cream and burnt orange; Readex Pro for text and Gulzar,
+a Nastaliq font, for the big title only (both self-hosted in /fonts), in
+place of the site's green and gold, Aref Ruqaa and Cairo.
 
 ## Working on this
 
