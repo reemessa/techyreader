@@ -14,6 +14,7 @@ each tool works). Read it before changing anything.
 | `/one-word` | Type a book title, get back one word that captures it | `api/word.js`, `api/vote.js`, Postgres, Anthropic API |
 | `/publisher-wheel` | Spin a bookshelf, land on a random Arabic publisher | none, the list lives in the page |
 | `/publishers` | Searchable cards of the book-fair publishers and their booths; a zoomable fair map with a pin for any booth and for the wishlist; a wishlist heart with a private note per publisher | none; hearts and notes saved in the reader's browser |
+| `/feneqbookclub/quraa` | Dar Alfeneq book club's طوق الحمامة groups: each group's members and أبواب; groups of 2 or 3, redraw, add or remove members, all carried in the link's hash | none, everything lives in the page |
 
 ## Shape of the repo
 
@@ -93,6 +94,12 @@ Don't add features, hardening or "nice to have" extras unless asked.
 
 Newest first. Add a line here when a piece of work is finished, so the
 next session knows where things stand.
+
+- 2026-12-21: `/feneqbookclub/quraa` added for the Dar Alfeneq book club
+  (طوق الحمامة): 8 members in pairs by default, groups of 2 or 3, redraw
+  and member edits carried in the hash. Dar Alfeneq colours and Gulzar, at
+  Reem's request. Same page as the artifact
+  https://claude.ai/artifact/YEUUZFArd5xSUcMt4mdFms
 
 - 2026-11-15: phone fixes, live on `main` (9210c3d):
   Hero B header (name, toggle, menu card) and the spiral-pad journey.

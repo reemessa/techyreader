@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طوق الحمامة: مين بيقرأ شو؟ — The Techy Reader</title>
+<meta name="description" content="توزيع أبواب طوق الحمامة على مجموعات نادي قراءة دار الفينيق">
+<style>
+  /* Served from /fonts on this site rather than Google, so visitors'
+     addresses aren't sent to a third party. Licences in /fonts. */
+  @font-face {
+    font-family: 'Gulzar';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/gulzar-arabic.woff2) format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  }
+  @font-face {
+    font-family: 'Gulzar';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/gulzar-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    /* Dar Alfeneq colours: mustard, black, cream, burnt orange. Light only. */
+    --mustard: #E3A33B;
+    --ink: #1B1714;
+    --cream: #F7EEDC;
+    --card: #FFFBF2;
+    --burnt: #B8651F;
+    --muted: #6B5F52;
+    --line: #E6D6B8;
+    --font: 'Gulzar';
+    --plain: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font), system-ui, sans-serif; font-size: 18px; line-height: 2.1; }
+
+  .band { background: var(--mustard); padding: calc(30px + env(safe-area-inset-top, 0px)) 18px 24px; text-align: center; border-bottom: 6px solid var(--ink); }
+  .band h1 { font-family: var(--font), sans-serif; font-weight: 400; font-size: clamp(34px, 10vw, 56px); line-height: 1.7; margin: 0; }
+  .band p { margin: 0; font-size: 18px; line-height: 1.9; }
+  .hero { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 18px; text-align: start; }
+  .titles { flex: 1; }
+  .book { flex: none; width: clamp(104px, 30vw, 150px); margin: 0; text-align: center; }
+  .book img { display: block; width: 100%; height: auto; border-radius: 16px; border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--cream), 0 10px 22px #0004; transform: rotate(-4deg); animation: float 4s ease-in-out infinite alternate; }
+  @keyframes float { to { transform: rotate(3deg) translateY(-4px); } }
+  .book figcaption { margin-top: 12px; font-size: 17px; line-height: 1.6; }
+  .book small { font-size: 13px; }
+
+  .wrap { max-width: 600px; margin: 0 auto; padding: 20px 16px 64px; }
+
+  button, input { font-family: inherit; font-size: 17px; }
+  button { font-weight: 400; line-height: 1.9; min-height: 52px; border-radius: 14px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; padding: 0 16px; transition: transform .15s; }
+  button:active { transform: scale(.96); }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--mustard); }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--burnt); outline-offset: 3px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .controls .sizes { display: flex; gap: 8px; flex: 1 1 260px; }
+  .controls .sizes button { flex: 1 1 0; }
+  .redo-btn { flex: 1 1 140px; background: var(--mustard); }
+  .drawno { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: 14px; font-family: var(--plain); }
+
+  .groups { display: grid; gap: 14px; margin-top: 16px; }
+  .group { background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 14px 16px 12px; }
+  .group.pop { animation: pop .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  .ghead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ghead h2 { margin: 0; font-size: 24px; font-weight: 400; line-height: 1.9; }
+  .ghead span { color: var(--burnt); font-size: 18px; }
+  .people { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .people b { background: var(--ink); color: var(--mustard); border-radius: 999px; padding: 2px 18px 6px; font-size: 20px; font-weight: 400; line-height: 2; }
+  .group ol { margin: 0; padding-inline-start: 28px; font-size: 17px; line-height: 2.2; color: var(--muted); }
+  .group li { margin: 1px 0; }
+
+  .share { margin-top: 20px; background: var(--ink); color: var(--cream); border-radius: 18px; padding: 14px 16px; }
+  .share p { margin: 0 0 8px; font-size: 15px; font-family: var(--plain); line-height: 1.7; }
+  .linktext { direction: ltr; text-align: left; font-family: system-ui, sans-serif; font-size: 13px; word-break: break-all; color: #d9cdb6; }
+  .copy-btn { width: 100%; background: var(--mustard); border-color: var(--mustard); }
+  .copied { margin: 8px 0 0 !important; color: var(--mustard); min-height: 1em; }
+
+  details.members { margin-top: 20px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 4px 16px; }
+  details.members summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; color: var(--burnt); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--ink); border-radius: 999px; padding-inline-start: 14px; background: #fff; line-height: 2; }
+  .chip button { font-family: var(--plain); border: 0; background: transparent; min-height: 40px; min-width: 40px; padding: 0; font-size: 20px; line-height: 1; border-radius: 999px; }
+  .add { display: flex; gap: 8px; margin-bottom: 10px; }
+  .add input { font-family: var(--plain); flex: 1; min-height: 48px; border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px; background: #fff; color: var(--ink); font-size: 16px; }
+  .reset { font-family: var(--plain); border: 0; background: transparent; color: var(--muted); text-decoration: underline; min-height: 40px; font-size: 15px; padding: 0; margin-bottom: 8px; }
+  .note { font-size: 14px; color: var(--muted); margin: 0 0 10px; font-family: var(--plain); line-height: 1.7; }
+
+  footer { margin-top: 40px; font-size: 18px; color: var(--muted); line-height: 1.9; text-align: center; }
+  footer a { color: var(--ink); }
+  footer .privacy { margin: 14px auto 0; max-width: 380px; font-size: 11px; line-height: 1.8; }
+
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="band">
+  <div class="hero">
+    <figure class="book">
+      <img src="/feneqbookclub/quraa/cover.jpg" width="360" height="520" alt="غلاف كتاب طوق الحمامة">
+      <figcaption>طوق الحمامة<br><small>في الألفة والألّاف</small></figcaption>
+    </figure>
+    <div class="titles">
+      <h1>مَن يقرأ ماذا؟</h1>
+      <p>طوق الحمامة لابن حزم الأندلسي<br>نادي قراءة دار الفينيق</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="controls">
+    <div class="sizes" id="sizes" role="group" aria-label="حجم المجموعة">
+      <button type="button" data-size="2">مجموعات من ٢</button>
+      <button type="button" data-size="3">مجموعات من ٣</button>
+    </div>
+    <button type="button" class="redo-btn" id="redo">إعادة التوزيع</button>
+  </div>
+  <p class="drawno" id="drawNo"></p>
+
+  <section class="groups" id="groups" aria-live="polite"></section>
+
+  <section class="share">
+    <p>شاركوا هذا التوزيع، وكل من يفتح الرابط يرى المجموعات نفسها:</p>
+    <p class="linktext" id="linkText"></p>
+    <button type="button" class="copy-btn" id="copy">نسخ الرابط</button>
+    <p class="copied" id="copied" aria-live="polite"></p>
+  </section>
+
+  <details class="members" id="membersBox">
+    <summary id="membersSum">الأعضاء</summary>
+    <div class="chips" id="chips"></div>
+    <form class="add" id="addForm" autocomplete="off">
+      <input id="newName" dir="auto" placeholder="اسم عضو جديد" aria-label="اسم عضو جديد" maxlength="40">
+      <button type="submit">إضافة</button>
+    </form>
+    <p class="note">أي تعديل يغيّر المجموعات والرابط. انسخوا الرابط الجديد وشاركوه.</p>
+    <button type="button" class="reset" id="reset">رجوع للأعضاء الأصليين</button>
+  </details>
+
+  <footer>
+    قراءة ممتعة<br>
+    <a href="https://instagram.com/reemiii_93" dir="ltr">@reemiii_93</a>
+    <p class="privacy">بدون حسابات ولا كوكيز، والزيارات بتنحسب بدون ما نعرف مين إنت.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var ar = function (n) { return String(n).replace(/\d/g, function (x) { return '٠١٢٣٤٥٦٧٨٩'[x]; }); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  // The 30 chapters of the book, as al-Maktaba al-Shamela lists them.
+  var BABS = ['صدر الرسالة والكلام في ماهية الحب','باب علامات الحب','باب من أحب في النوم','باب من أحب بالوصف','باب من أحب من نظرة واحدة','باب من لا يحب إلا مع المطاولة','باب من أحب صفة لم يستحسن بعدها غيرها مما يخالفها','باب التعريض بالقول','باب الإشارة بالعين','باب المراسلة','باب السفير','باب طي السر','باب الإذاعة','باب الطاعة','باب المخالفة','باب العاذل','باب المساعد من الإخوان','باب الرقيب','باب الواشي','باب الوصل','باب الهجر','باب الوفاء','باب الغدر','باب البين','باب القنوع','باب الضنى','باب السلو','باب الموت','باب قبح المعصية','باب فضل التعفف'];
+  var MEMBERS = ['أمل','نيفين','زهوري','آية','ياسمين','نور الهدى','رنا','أبرار'];
+
+  // Default line-up (these 8 members, groups of 2): the draw done on 21 Dec 2026.
+  var DEFAULT = [['زهوري', 'نور الهدى'], ['ياسمين', 'نيفين'], ['أبرار', 'آية'], ['رنا', 'أمل']];
+
+  // Links: no hash = the default line-up. #draw-N / #draw3-N = draw N of the
+  // default members in 2s / 3s. #m<size>-<N>-<name>-<name>... = draw N of
+  // another member list; each name is written in letters, digits and hyphens
+  // only (see enc/dec), so the link survives being pasted anywhere.
+  var host = location.hostname;
+  var BASE = /(^|\.)thetechyreader\.com$|\.vercel\.app$/.test(host)
+    ? location.origin + location.pathname
+    : 'https://claude.ai/artifact/YEUUZFArd5xSUcMt4mdFms';
+
+  function enc(name) {
+    var out = '';
+    for (var i = 0; i < name.length; i++) {
+      var c = name.charCodeAt(i);
+      if (c >= 0x600 && c <= 0x6FF) out += ('0' + (c - 0x600).toString(16)).slice(-2);
+      else if (c === 32) out += 'w';
+      else if (/[A-Za-z0-9]/.test(name[i])) out += 'q' + name[i];
+      else out += 'u' + ('000' + c.toString(16)).slice(-4);
+    }
+    return out;
+  }
+  function dec(s) {
+    var out = '', i = 0;
+    while (i < s.length) {
+      var ch = s[i];
+      if (/[0-9a-f]/.test(ch)) { var h = s.substr(i, 2); if (!/^[0-9a-f]{2}$/.test(h)) return null; out += String.fromCharCode(0x600 + parseInt(h, 16)); i += 2; }
+      else if (ch === 'w') { out += ' '; i++; }
+      else if (ch === 'q') { if (!/[A-Za-z0-9]/.test(s[i + 1] || '')) return null; out += s[i + 1]; i += 2; }
+      else if (ch === 'u') { var u = s.substr(i + 1, 4); if (!/^[0-9a-f]{4}$/.test(u)) return null; out += String.fromCharCode(parseInt(u, 16)); i += 5; }
+      else return null;
+    }
+    return out;
+  }
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(a, r) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  // Split a list into g runs whose lengths differ by at most one, longer first.
+  function split(list, g) {
+    var base = Math.floor(list.length / g), extra = list.length % g, out = [], k = 0;
+    for (var i = 0; i < g; i++) { var s = base + (i < extra ? 1 : 0); out.push(list.slice(k, k + s)); k += s; }
+    return out;
+  }
+  // About N/size groups, never a group of one, never more groups than chapters.
+  function groupCount(n, size) {
+    var g = Math.ceil(n / size);
+    while (g > 1 && Math.floor(n / g) < 2) g--;
+    return Math.max(1, Math.min(g, BABS.length));
+  }
+  var same = function (a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); };
+  function isDefault() { return same(st.names, MEMBERS); }
+
+  function groupsFor() {
+    if (isDefault() && st.size === 2 && !st.draw) return DEFAULT;
+    var key = st.names.join('|'), h = 0;
+    for (var i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+    var r = rng(st.draw * 7919 + st.size + (isDefault() ? 0 : h)), a = shuffle(st.names, r), g = groupCount(a.length, st.size);
+    var sizes = shuffle(split(new Array(a.length), g).map(function (x) { return x.length; }), r);
+    var out = [], k = 0;
+    for (var j = 0; j < g; j++) { out.push(a.slice(k, k + sizes[j])); k += sizes[j]; }
+    return out;
+  }
+
+  function fromHash() {
+    var hsh = location.hash, m;
+    if ((m = /^#draw(3)?-(\d{1,6})$/.exec(hsh))) return { names: MEMBERS.slice(), size: m[1] ? 3 : 2, draw: +m[2] };
+    if ((m = /^#m([23])-(\d{1,6})-([0-9a-zA-Z-]+)$/.exec(hsh))) {
+      var names = m[3].split('-').map(dec);
+      if (names.length && names.length <= 60 && names.every(function (n) { return n && n.trim() && n.length <= 40; }))
+        return { names: names, size: +m[1], draw: +m[2] };
+    }
+    return { names: MEMBERS.slice(), size: 2, draw: 0 };
+  }
+  function tag() {
+    if (isDefault()) return st.draw ? 'draw' + (st.size === 3 ? '3' : '') + '-' + st.draw : (st.size === 3 ? 'draw3-0' : '');
+    return 'm' + st.size + '-' + st.draw + '-' + st.names.map(enc).join('-');
+  }
+  var link = function () { var t = tag(); return t ? BASE + '#' + t : BASE; };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var st = fromHash();
+  if (/^#draw3-0$/.test(location.hash)) st = { names: MEMBERS.slice(), size: 3, draw: 0 };
+
+  function range(p) { return p.length > 1 ? 'الأبواب ' + ar(p[0]) + ' إلى ' + ar(p[p.length - 1]) : 'الباب ' + ar(p[0]); }
+
+  function render(animate) {
+    var groups = st.names.length ? groupsFor() : [];
+    var nums = BABS.map(function (_, i) { return i + 1; });
+    var parts = groups.length ? split(nums, groups.length) : [];
+    $('groups').innerHTML = groups.length ? groups.map(function (p, i) {
+      return '<article class="group' + (animate ? ' pop' : '') + '" style="animation-delay:' + (i * 70) + 'ms">' +
+        '<div class="ghead"><h2>المجموعة ' + ar(i + 1) + '</h2><span>' + range(parts[i]) + '</span></div>' +
+        '<div class="people">' + p.map(function (n) { return '<b dir="auto">' + esc(n) + '</b>'; }).join('') + '</div>' +
+        '<ol>' + parts[i].map(function (n) { return '<li value="' + n + '">' + BABS[n - 1] + '</li>'; }).join('') + '</ol></article>';
+    }).join('') : '<p class="note">أضيفوا أسماء الأعضاء لتظهر المجموعات.</p>';
+    $('drawNo').textContent = (st.draw ? 'التوزيع رقم ' + ar(st.draw) : 'التوزيع الأصلي') + ' · ' + ar(st.names.length) + ' أعضاء';
+    Array.prototype.forEach.call(document.querySelectorAll('#sizes button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.size === st.size); });
+    $('chips').innerHTML = st.names.map(function (n, i) {
+      return '<span class="chip"><span dir="auto">' + esc(n) + '</span><button type="button" data-i="' + i + '" aria-label="إزالة ' + esc(n) + '">×</button></span>';
+    }).join('');
+    $('membersSum').textContent = 'الأعضاء (' + ar(st.names.length) + ') · إضافة أو إزالة';
+    $('reset').hidden = isDefault();
+    $('linkText').textContent = link();
+  }
+
+  function commit(next, keepDraw) {
+    st = next;
+    var t = tag();
+    if (location.hash.slice(1) !== t) location.hash = t || 'original';
+    render(true);
+    $('copied').textContent = 'تغيّر الرابط. انسخوه وشاركوه في المجموعة.';
+  }
+  function newDraw() { var n = st.draw; while (n === st.draw) n = 1 + Math.floor(Math.random() * 999); return n; }
+
+  $('sizes').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || +b.dataset.size === st.size) return;
+    var size = +b.dataset.size;
+    commit({ names: st.names, size: size, draw: isDefault() && size === 2 ? 0 : newDraw() });
+  });
+  $('redo').addEventListener('click', function () { commit({ names: st.names, size: st.size, draw: newDraw() }); });
+  $('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b) return;
+    var names = st.names.slice(); names.splice(+b.dataset.i, 1);
+    commit({ names: names, size: st.size, draw: newDraw() });
+  });
+  $('addForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('newName').value.replace(/\s+/g, ' ').trim();
+    if (!v) return;
+    if (st.names.indexOf(v) > -1) { $('newName').select(); return; }
+    if (st.names.length >= 60) return;
+    $('newName').value = '';
+    commit({ names: st.names.concat([v]), size: st.size, draw: newDraw() });
+  });
+  $('reset').addEventListener('click', function () { commit({ names: MEMBERS.slice(), size: 2, draw: 0 }); });
+
+  $('copy').addEventListener('click', function () {
+    var done = function () { $('copied').textContent = 'تم نسخ الرابط. الصقوه في المجموعة.'; };
+    var fail = function () {
+      var s = window.getSelection(), rg = document.createRange();
+      rg.selectNodeContents($('linkText')); s.removeAllRanges(); s.addRange(rg);
+      $('copied').textContent = 'حدّدنا الرابط، انسخوه من القائمة.';
+    };
+    try { navigator.clipboard.writeText(link()).then(done, fail); } catch (e) { fail(); }
+  });
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash.slice(1) === tag() || (!tag() && location.hash === '#original')) return;
+    st = fromHash(); render(false);
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>

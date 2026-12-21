@@ -12,7 +12,7 @@ Live at [thetechyreader.com](https://thetechyreader.com), deployed from
 
 ```
 /<tool-name>/index.html   the tool's page — one self-contained file
-/fonts/                   Aref Ruqaa and Cairo, served from this site (OFL)
+/fonts/                   Aref Ruqaa, Cairo and Gulzar, served from this site (OFL)
 /publishers-sw.js         offline copy of /publishers (see below)
 /publishers/map.webp      the fair floor plan the /publishers map shows
 /api/*.js                 Vercel serverless functions
@@ -199,6 +199,28 @@ visit after the deploy. To force everyone onto a fresh copy, bump
 `VERSION` in `publishers-sw.js`.
 
 ---
+
+### `/feneqbookclub/quraa`
+
+Who reads what in the Dar Alfeneq book club's طوق الحمامة. The page opens
+on the groups: each card shows its members and its share of the 30 أبواب
+(titles as al-Maktaba al-Shamela lists them, split evenly in order). The
+header shows a photo of Reem's copy of the book (`cover.jpg` beside the
+page).
+
+Default: 8 members in pairs, the line-up drawn on 21 Dec 2026.
+«مجموعات من ٢» / «مجموعات من ٣» choose the group size (uneven counts give
+groups that differ by one, never a group of one). «إعادة التوزيع» draws
+again, and «الأعضاء» adds or removes names. Nothing is saved: the state
+lives in the link's hash, so «نسخ الرابط» gives a link that shows everyone
+the same groups. `#draw-N` / `#draw3-N` = draw N of the default members
+in 2s / 3s; `#m<size>-<N>-<name>-<name>…` = another member list, each name
+written with only letters, digits and hyphens (`enc` / `dec` in the page).
+
+Its look follows Dar Alfeneq, the publisher that runs the club, at
+Reem's request: mustard, black, cream and burnt orange, with Gulzar, a
+Nastaliq font (self-hosted in /fonts), in place of the site's green and
+gold, Aref Ruqaa and Cairo.
 
 ## Working on this
 
