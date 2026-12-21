@@ -222,7 +222,8 @@ written with only letters, digits and hyphens (`enc` / `dec` in the page).
 Its look follows Dar Alfeneq, the publisher that runs the club, at
 Reem's request: mustard, black, cream and burnt orange; Readex Pro for text and Gulzar,
 a Nastaliq font, for the big title only (both self-hosted in /fonts), in
-place of the site's green and gold, Aref Ruqaa and Cairo.
+place of the site's green and gold, Aref Ruqaa and Cairo. Its footer
+has no privacy line and a small @reemiii_93 credit, also at her request.
 
 ## Working on this
 
